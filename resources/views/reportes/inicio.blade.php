@@ -429,7 +429,7 @@
     <div class="cards-grid">
 
         {{-- Docentes --}}
-        <a href="{{ url('/reportes/docentes') }}" class="report-card card-docentes">
+        <!-- <a href="{{ url('/reportes/docentes') }}" class="report-card card-docentes">
             <div class="card-corner corner-gold"></div>
 
             <div class="card-icon icon-gold">
@@ -467,7 +467,7 @@
                     </svg>
                 </div>
             </div>
-        </a>
+        </a> -->
 
         {{-- Estudiantes --}}
         <a href="{{ url('/reportes/estudiantes') }}" class="report-card card-estudiantes">
@@ -480,9 +480,50 @@
             </div>
 
             <div class="card-body">
-                <span class="card-label label-teal">Módulo 02</span>
+                <span class="card-label label-teal">Módulo 01</span>
                 <h2 class="card-title">Estudiantes</h2>
                 <p class="card-desc">Resultados de las encuestas por escuela académica, resumen general y distribución gráfica del alumnado registrado.</p>
+            </div>
+
+            <div class="card-features">
+                <div class="feature-item">
+                    <span class="feature-dot dot-teal"></span>
+                    Reporte por escuela en PDF
+                </div>
+                <div class="feature-item">
+                    <span class="feature-dot dot-teal"></span>
+                    PDF con gráfico por escuela
+                </div>
+                <div class="feature-item">
+                    <span class="feature-dot dot-teal"></span>
+                    Reporte general con gráfico
+                </div>
+            </div>
+
+            <div class="card-cta">
+                <span class="cta-text cta-teal">Ver reportes</span>
+                <div class="cta-arrow arrow-teal">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                    </svg>
+                </div>
+            </div>
+        </a>
+
+        {{-- Satisfaccion --}}
+        <a href="{{ url('/reportes/satisfaccion') }}" class="report-card card-estudiantes">
+            <div class="card-corner corner-teal"></div>
+
+            <div class="card-icon icon-teal">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/>
+                </svg>
+            </div>
+
+            <div class="card-body">
+                <span class="card-label label-teal">Módulo Satisfacción</span>
+                <h2 class="card-title">Satisfacción</h2>
+                <p class="card-desc">Resultados de las encuestas por escuela académica, resumen general y distribución gráfica.</p>
             </div>
 
             <div class="card-features">

@@ -250,7 +250,7 @@
             <h1>UNIVERSIDAD NACIONAL DEL CALLAO</h1>
             <h2>{{ $facultad }}</h2>
             <h2>Escuela Profesional de {{ $escuela }}</h2>
-            <h3>ENCUESTA DE SATISFACTION SOBRE LOS SISTEMAS INFORMÁTICOS DE LA UNAC 2025-B</h3>
+            <h3>ENCUESTA ESTUDIANTIL A DOCENTES DE LA UNAC 2026-A</h3>
         </div>
     </header>
 
@@ -259,10 +259,11 @@
 
         <strong>LEYENDA:</strong>
 
-        1 = MUY EN DESACUERDO |
-        2 = EN DESACUERDO |
-        3 = DE ACUERDO |
-        4 = MUY DE ACUERDO
+        1 = DEFICIENTE |
+        2 = INSUFICIENTE |
+        3 = REGULAR |
+        4 = BUENO |
+        5 = EXCELENTE
 
         &nbsp;&nbsp;&nbsp;
 
@@ -280,19 +281,24 @@
 
             <!-- DOCENTE -->
             <div class="docente-bar">
-                RESPONSABLE: {{ $docente }}
+                DOCENTE: {{ $docente }}
             </div>
 
             <!-- INFO -->
             <div class="info">
 
-                <strong>TEMA:</strong>
-                {{ $curso }}
+                <strong>CURSO:</strong>
+                {{ $data['curso'] }}
 
                 &nbsp;&nbsp;&nbsp;&nbsp;
 
-                <!-- <strong>TURNO:</strong>
-                {{ $turno }} -->
+                <strong>CÓDIGO:</strong>
+                {{ $data['cod_cur'] }}
+
+                &nbsp;&nbsp;&nbsp;&nbsp;
+
+                <strong>TURNO:</strong>
+                {{ $turno }}
 
                 &nbsp;&nbsp;&nbsp;&nbsp;
 
@@ -306,13 +312,14 @@
 
                 <thead>
                     <tr>
-                        <th width="15%">Área</th>
-                        <th width="51%">Pregunta</th>
+                        <th width="13%">Área</th>
+                        <th width="49%">Pregunta</th>
                         <th width="5%">1</th>
                         <th width="5%">2</th>
                         <th width="5%">3</th>
                         <th width="5%">4</th>
-                        <th width="9%">Nota</th>
+                        <th width="5%">5</th>
+                        <th width="8%">Nota</th>
                     </tr>
                 </thead>
 
@@ -340,6 +347,7 @@
                         <td>{{ $p->n2 }}</td>
                         <td>{{ $p->n3 }}</td>
                         <td>{{ $p->n4 }}</td>
+                        <td>{{ $p->n5 }}</td>
 
                         <td class="nota">
                             {{ number_format($p->nota_item_20, 2) }}

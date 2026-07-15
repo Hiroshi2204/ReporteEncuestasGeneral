@@ -5,7 +5,7 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ReporteDocenteController;
 use App\Http\Controllers\ReportePDFController;
-use App\Http\Controllers\TrabajadorController;
+use App\Http\Controllers\ReporteSatisfaccionController;
 use App\Http\Controllers\UserController;
 
 /*
@@ -30,15 +30,22 @@ Route::get('', [ReportePDFController::class, 'mostrarInicio'])->name('reportes')
 //Mostrar listado de escuelas
 Route::get('/reportes/estudiantes', [ReportePDFController::class, 'listaEscuelas'])->name('reportes.escuelas');
 Route::get('/reportes/docentes', [ReportePDFController::class, 'listaEscuelasDocente'])->name('reportes.escuelas.docente');
+Route::get('/reportes/satisfaccion', [ReporteSatisfaccionController::class, 'listaEscuelas'])->name('reportes.escuelas.satisfaccion');
 //------------------------------ESTUDIANTES------------------------------//
 //Descargar PDF por escuela
 Route::get('/reportes/estudiantes/escuela/{cod}', [ReportePDFController::class, 'reportePorEscuela'])->name('reportes.estudiantes.por_escuela');
+Route::get('reportes/estudiantes/escuela/{cod}/progreso', [ReportePDFController::class, 'progresoReporte']);
+Route::get('reportes/estudiantes/escuela/{cod}/descargar/{token}', [ReportePDFController::class, 'descargarZip']);
+Route::get('/reportes/estudiantes/escuela/{cod}/iniciar', [ReportePDFController::class, 'iniciarReporte']);
 
 //Grafico por escuela
 Route::get('/reportes/estudiantes/escuela/grafico/{cod}', [ReportePDFController::class, 'reporteGraficoPorEscuela'])->name('reportes.estudiantes.grafico');
 
 //Grafico general
 Route::get('/reportes/estudiantes/general/grafico', [ReportePDFController::class, 'reporteGraficoGeneral'])->name('reportes.estudiantes.grafico_general');
+
+//Ranking general
+Route::get('/reportes/estudiantes/escuela/ranking/{cod}', [ReportePDFController::class, 'rankingGeneralPorEscuela']);
 
 //------------------------------DOCENTES------------------------------//
 //Descargar PDF por escuela
