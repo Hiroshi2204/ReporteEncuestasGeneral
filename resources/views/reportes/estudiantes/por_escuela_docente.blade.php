@@ -250,7 +250,7 @@
             <h1>UNIVERSIDAD NACIONAL DEL CALLAO</h1>
             <h2>{{ $facultad }}</h2>
             <h2>Escuela Profesional de {{ $escuela }}</h2>
-            <h3>ENCUESTA ESTUDIANTIL A DOCENTES DE LA UNAC 2026-A</h3>
+            <h3>ENCUESTA ESTUDIANTIL A DOCENTES DE LA UNAC 2026-B</h3>
         </div>
     </header>
 

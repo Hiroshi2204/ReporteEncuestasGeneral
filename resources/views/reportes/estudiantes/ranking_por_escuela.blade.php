@@ -162,7 +162,7 @@
 
     <!-- TITULO -->
     <div class="titulo-reporte">
-        <h1>EVALUACIÓN ELECTRÓNICA DE ESTUDIANTES DE PREGRADO A LOS DOCENTES 2026-A</h1>
+        <h1>EVALUACIÓN ELECTRÓNICA DE ESTUDIANTES A LOS DOCENTES 2026-B</h1>
 
         <h2>{{ $facultad }}</h2>
 

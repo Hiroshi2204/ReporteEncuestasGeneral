@@ -9,7 +9,7 @@ class EncPregunta extends Model
 {
     use HasFactory;
 
-    protected $table = 'enc_pregunta_general';
+    protected $table = 'enc_pregunta';
     protected $primaryKey = 'cod_pre';
     public $timestamps = false;
 

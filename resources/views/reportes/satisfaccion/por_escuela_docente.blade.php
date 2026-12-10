@@ -116,15 +116,43 @@
             border-radius: 4px 4px 0 0;
         }
 
+        /* =========================
+           RESPONSABLE / INFO
+        ========================== */
         .info {
             background: #eff6ff;
-            padding: 4px 8px;
+            padding: 6px 10px;
             border-bottom: 1px solid #bfdbfe;
-            font-size: 7px;
+            display: table;
+            width: 100%;
         }
 
-        .info strong {
+        .info-item {
+            display: table-cell;
+            text-align: center;
+            padding: 3px 6px;
+        }
+
+        .info-item .label {
+            font-size: 6.5px;
             color: #1e3a8a;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: block;
+        }
+
+        .info-item .valor {
+            font-size: 11px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        .info-item.encuestados .valor {
+            color: #16a34a;
+        }
+
+        .info-item.no-encuestados .valor {
+            color: #dc2626;
         }
 
         /* =========================
@@ -174,6 +202,18 @@
             font-weight: bold;
             color: #0f172a;
             background: #f1f5f9;
+        }
+
+        .num-valor {
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        .num-porcentaje {
+            display: block;
+            font-size: 5.6px;
+            color: #64748b;
+            font-weight: normal;
         }
 
         /* =========================
@@ -250,7 +290,7 @@
             <h1>UNIVERSIDAD NACIONAL DEL CALLAO</h1>
             <h2>{{ $facultad }}</h2>
             <h2>Escuela Profesional de {{ $escuela }}</h2>
-            <h3>ENCUESTA ESTUDIANTIL A DOCENTES DE LA UNAC 2026-A</h3>
+            <h3>ENCUESTA DE SATISFACCION ESTUDIANTIL UNAC 2026-B</h3>
         </div>
     </header>
 
@@ -259,15 +299,15 @@
 
         <strong>LEYENDA:</strong>
 
-        1 = DEFICIENTE |
-        2 = INSUFICIENTE |
-        3 = REGULAR |
-        4 = BUENO |
-        5 = EXCELENTE
+        1 = Muy insatisfecho |
+        2 = Insatisfecho |
+        3 = Ni satisfecho ni insatisfecho |
+        4 = Satisfecho |
+        5 = Muy satisfecho
 
-        &nbsp;&nbsp;&nbsp;
+        <!-- &nbsp;&nbsp;&nbsp;
 
-        <span class="page-number"></span>
+        <span class="page-number"></span> -->
 
     </footer>
 
@@ -281,29 +321,32 @@
 
             <!-- DOCENTE -->
             <div class="docente-bar">
-                DOCENTE: {{ $docente }}
+                RESPONSABLE: {{ $docente }}
             </div>
 
             <!-- INFO -->
             <div class="info">
 
-                <strong>CURSO:</strong>
-                {{ $data['curso'] }}
+                <div class="info-item">
+                    <span class="label">Total</span>
+                    <span class="valor">{{ $data['totalMatriculados'] }}</span>
+                </div>
 
-                &nbsp;&nbsp;&nbsp;&nbsp;
+                <div class="info-item encuestados">
+                    <span class="label">Encuestados</span>
+                    <span class="valor">
+                        {{ $data['totalEncuestados'] }}
+                        ({{ $data['porcentajeEncuestados'] }}%)
+                    </span>
+                </div>
 
-                <strong>CÓDIGO:</strong>
-                {{ $data['cod_cur'] }}
-
-                &nbsp;&nbsp;&nbsp;&nbsp;
-
-                <strong>TURNO:</strong>
-                {{ $turno }}
-
-                &nbsp;&nbsp;&nbsp;&nbsp;
-
-                <strong>ENCUESTADOS:</strong>
-                {{ $data['totalEncuestados'] }}
+                <div class="info-item no-encuestados">
+                    <span class="label">No Encuestados</span>
+                    <span class="valor">
+                        {{ $data['totalNoEncuestados'] }}
+                        ({{ $data['porcentajeNoEncuestados'] }}%)
+                    </span>
+                </div>
 
             </div>
 
@@ -313,13 +356,12 @@
                 <thead>
                     <tr>
                         <th width="13%">Área</th>
-                        <th width="49%">Pregunta</th>
-                        <th width="5%">1</th>
-                        <th width="5%">2</th>
-                        <th width="5%">3</th>
-                        <th width="5%">4</th>
-                        <th width="5%">5</th>
-                        <th width="8%">Nota</th>
+                        <th width="45%">Pregunta</th>
+                        <th width="8.4%">1</th>
+                        <th width="8.4%">2</th>
+                        <th width="8.4%">3</th>
+                        <th width="8.4%">4</th>
+                        <th width="8.4%">5</th>
                     </tr>
                 </thead>
 
@@ -343,14 +385,29 @@
                             {{ $p->pregunta }}
                         </td>
 
-                        <td>{{ $p->n1 }}</td>
-                        <td>{{ $p->n2 }}</td>
-                        <td>{{ $p->n3 }}</td>
-                        <td>{{ $p->n4 }}</td>
-                        <td>{{ $p->n5 }}</td>
+                        <td>
+                            <span class="num-valor">{{ $p->n1 }}</span>
+                            <span class="num-porcentaje">({{ $p->p1 }}%)</span>
+                        </td>
 
-                        <td class="nota">
-                            {{ number_format($p->nota_item_20, 2) }}
+                        <td>
+                            <span class="num-valor">{{ $p->n2 }}</span>
+                            <span class="num-porcentaje">({{ $p->p2 }}%)</span>
+                        </td>
+
+                        <td>
+                            <span class="num-valor">{{ $p->n3 }}</span>
+                            <span class="num-porcentaje">({{ $p->p3 }}%)</span>
+                        </td>
+
+                        <td>
+                            <span class="num-valor">{{ $p->n4 }}</span>
+                            <span class="num-porcentaje">({{ $p->p4 }}%)</span>
+                        </td>
+
+                        <td>
+                            <span class="num-valor">{{ $p->n5 }}</span>
+                            <span class="num-porcentaje">({{ $p->p5 }}%)</span>
                         </td>
 
                     </tr>
@@ -363,7 +420,7 @@
             </table>
 
             <!-- RESUMEN -->
-            <table class="resumen">
+            <!-- <table class="resumen">
 
                 <tr>
 
@@ -387,19 +444,19 @@
 
                 </tr>
 
-            </table>
+            </table> -->
 
             <!-- GRÁFICO -->
-            @if(isset($data['graficoBarras']))
+            <!-- @if(isset($data['graficoBarras']))
             <div class="grafico">
 
                 <img src="{{ $data['graficoBarras'] }}">
 
             </div>
-            @endif
+            @endif -->
 
             <!-- PROMEDIO FINAL -->
-            <div class="promedio-final">
+            <!-- <div class="promedio-final">
 
                 PROMEDIO GENERAL:
 
@@ -409,7 +466,7 @@
 
                 </span>
 
-            </div>
+            </div> -->
 
         </div>
 

@@ -57,8 +57,8 @@ class ReportePDFController extends Controller
                     ->on('r.cod_pro', '=', 'm.COD_PRO')
                     ->on(DB::raw('TRIM(r.turno)'), '=', DB::raw('TRIM(m.COD_TURNO)'));
             })
-            ->join('enc_pregunta_general as p', 'r.cod_pre', '=', 'p.cod_pre')
-            ->join('enc_area_general as a', 'p.cod_area', '=', 'a.cod_area')
+            ->join('enc_pregunta as p', 'r.cod_pre', '=', 'p.cod_pre')
+            ->join('enc_area as a', 'p.cod_area', '=', 'a.cod_area')
             ->select(
                 'm.COD_PRO',
                 'm.PROFESOR as docente',
@@ -184,6 +184,68 @@ class ReportePDFController extends Controller
             'promedioFinal' => $promedioFinal
         ];
     }
+    // private function calcularPromedioCurso($preguntasPorArea, $encuestados, $totalMatriculados = 0)
+    // {
+    //     $resumenAreas = [];
+    //     $totalNotas = 0;
+    //     $totalPreguntas = 0;
+
+    //     foreach ($preguntasPorArea as $area => $items) {
+
+    //         // Calcular % de respuesta por cada pregunta
+    //         foreach ($items as $item) {
+    //             $totalRespondieron = $item->n1 + $item->n2 + $item->n3 + $item->n4 + $item->n5;
+
+    //             $item->p1 = $totalRespondieron > 0 ? round(($item->n1 / $totalRespondieron) * 100, 1) : 0;
+    //             $item->p2 = $totalRespondieron > 0 ? round(($item->n2 / $totalRespondieron) * 100, 1) : 0;
+    //             $item->p3 = $totalRespondieron > 0 ? round(($item->n3 / $totalRespondieron) * 100, 1) : 0;
+    //             $item->p4 = $totalRespondieron > 0 ? round(($item->n4 / $totalRespondieron) * 100, 1) : 0;
+    //             $item->p5 = $totalRespondieron > 0 ? round(($item->n5 / $totalRespondieron) * 100, 1) : 0;
+    //         }
+
+    //         $sumaNotas = collect($items)->sum('nota_item_20');
+    //         $numPreguntas = count($items);
+
+    //         $promedioArea = $numPreguntas > 0
+    //             ? round($sumaNotas / $numPreguntas, 2)
+    //             : 0;
+
+    //         $resumenAreas[$area] = [
+    //             'promedio' => $promedioArea,
+    //             'preguntas' => $items
+    //         ];
+
+    //         $totalNotas += $promedioArea * $numPreguntas;
+    //         $totalPreguntas += $numPreguntas;
+    //     }
+
+    //     $promedioFinal = $totalPreguntas > 0
+    //         ? round($totalNotas / $totalPreguntas, 2)
+    //         : 0;
+
+    //     // ======================================================
+    //     // PORCENTAJE ENCUESTADOS / NO ENCUESTADOS
+    //     // ======================================================
+    //     $noEncuestados = max($totalMatriculados - $encuestados, 0);
+
+    //     $porcentajeEncuestados = $totalMatriculados > 0
+    //         ? round(($encuestados / $totalMatriculados) * 100, 1)
+    //         : 0;
+
+    //     $porcentajeNoEncuestados = $totalMatriculados > 0
+    //         ? round(100 - $porcentajeEncuestados, 1)
+    //         : 0;
+
+    //     return [
+    //         'areas' => $resumenAreas,
+    //         'totalEncuestados'        => $encuestados,
+    //         'totalMatriculados'       => $totalMatriculados,
+    //         'totalNoEncuestados'      => $noEncuestados,
+    //         'porcentajeEncuestados'   => $porcentajeEncuestados,
+    //         'porcentajeNoEncuestados' => $porcentajeNoEncuestados,
+    //         'promedioFinal' => $promedioFinal
+    //     ];
+    // }
 
     /**
      * Calcula los resultados a los estudiantes de cada escuela, sin importar el docente ni el curso
@@ -210,8 +272,8 @@ class ReportePDFController extends Controller
                     ->on('r.cod_pro', '=', 'm.COD_PRO')
                     ->on(DB::raw('TRIM(r.turno)'), '=', DB::raw('TRIM(m.COD_TURNO)'));
             })
-            ->join('enc_pregunta_general as p', 'r.cod_pre', '=', 'p.cod_pre')
-            ->join('enc_area_general as a', 'p.cod_area', '=', 'a.cod_area')
+            ->join('enc_pregunta as p', 'r.cod_pre', '=', 'p.cod_pre')
+            ->join('enc_area as a', 'p.cod_area', '=', 'a.cod_area')
             ->select(
                 'm.COD_PRO',
                 'm.PROFESOR as docente',
@@ -300,7 +362,7 @@ class ReportePDFController extends Controller
                             $encuestados
                         );
                         $dataCurso['curso']   = $itemsTurno->first()->curso;
-                        $dataCurso['cod_cur'] = $itemsTurno->first()->cod_cur; 
+                        $dataCurso['cod_cur'] = $itemsTurno->first()->cod_cur;
 
                         // ======================================================
                         // DATOS DEL GRÁFICO
@@ -630,7 +692,7 @@ class ReportePDFController extends Controller
                     'cod_pro'          => $row->COD_PRO,
                     'docente'          => $row->docente,
                     'curso'            => $row->curso,
-                    'cod_cur'           => $row->cod_cur, 
+                    'cod_cur'           => $row->cod_cur,
                     'turno'            => $row->turno,
                     'total_encuestados' => max($grupos[$key]['total_encuestados'] ?? 0, $row->total_encuestados),
                     'items'            => collect(),
@@ -715,8 +777,8 @@ class ReportePDFController extends Controller
                     ->on(DB::raw('TRIM(r.turno)'), '=', DB::raw('TRIM(m.COD_TURNO)'))
                     ->where('m.TIPO', 'PREGRADO');
             })
-            ->join('enc_pregunta_general as p', 'r.cod_pre', '=', 'p.cod_pre')
-            ->join('enc_area_general as a', 'p.cod_area', '=', 'a.cod_area')
+            ->join('enc_pregunta as p', 'r.cod_pre', '=', 'p.cod_pre')
+            ->join('enc_area as a', 'p.cod_area', '=', 'a.cod_area')
             ->select(
                 'm.COD_PRO',
                 'm.PROFESOR as docente',
@@ -1252,8 +1314,8 @@ class ReportePDFController extends Controller
                     ->on(DB::raw('TRIM(r.turno)'), '=', DB::raw('TRIM(m.COD_TURNO)'))
                     ->where('m.TIPO', 'PREGRADO');
             })
-            ->join('enc_pregunta_general as p', 'r.cod_pre', '=', 'p.cod_pre')
-            ->join('enc_area_general as a', 'p.cod_area', '=', 'a.cod_area')
+            ->join('enc_pregunta as p', 'r.cod_pre', '=', 'p.cod_pre')
+            ->join('enc_area as a', 'p.cod_area', '=', 'a.cod_area')
             ->select(
                 'm.COD_PRO',
                 'm.PROFESOR as docente',
@@ -1776,8 +1838,397 @@ class ReportePDFController extends Controller
     //     return $pdf->download('RANKING_GENERAL.pdf');
     // }
 
+    public function reportePorEscuelaSatisfaccion($codEscuela)
+    {
+        $escuela = DB::table('matricula')
+            ->where('COD_ESCUELA', $codEscuela)
+            ->value('NOM_ESCUELA');
 
+        if (!$escuela) abort(404, 'La escuela no existe en la base de datos.');
 
+        $facultad = DB::table('matricula')
+            ->where('COD_ESCUELA', $codEscuela)
+            ->value('FACULTAD');
+
+        if (!$facultad) $facultad = 'FACULTAD NO REGISTRADA';
+
+        // ======================================================
+        // TOTAL DE MATRICULADOS POR CURSO/TURNO (para % encuestados)
+        // ======================================================
+        $totalMatriculados = DB::table('matricula')
+            ->where('COD_ESCUELA', $codEscuela)
+            ->select(
+                'COD_PRO',
+                'COD_CURSO',
+                DB::raw('TRIM(COD_TURNO) as turno'),
+                DB::raw('COUNT(DISTINCT COD_ALUMNO) as total')
+            )
+            ->groupBy('COD_PRO', 'COD_CURSO', DB::raw('TRIM(COD_TURNO)'))
+            ->get()
+            ->keyBy(function ($item) {
+                return $item->COD_PRO . '_' . $item->COD_CURSO . '_' . $item->turno;
+            });
+
+        // ======================================================
+        $datos = DB::table('enc_respuestas as r')
+            ->join('matricula as m', function ($join) {
+                $join->on('r.cod_alu', '=', 'm.COD_ALUMNO')
+                    ->on('r.cod_cur', '=', 'm.COD_CURSO')
+                    ->on('r.cod_pro', '=', 'm.COD_PRO')
+                    ->on(DB::raw('TRIM(r.turno)'), '=', DB::raw('TRIM(m.COD_TURNO)'));
+            })
+            ->join('enc_pregunta as p', 'r.cod_pre', '=', 'p.cod_pre')
+            ->join('enc_area as a', 'p.cod_area', '=', 'a.cod_area')
+            ->select(
+                'm.COD_PRO',
+                'm.PROFESOR as docente',
+                'm.DES_CURSO as curso',
+                'm.COD_TURNO as turno',
+                'm.COD_CURSO as cod_cur',
+                'a.cod_area',
+                'a.nom_area',
+                'p.nom_pre as pregunta',
+                DB::raw('SUM(r.cod_alt = 1) as n1'),
+                DB::raw('SUM(r.cod_alt = 2) as n2'),
+                DB::raw('SUM(r.cod_alt = 3) as n3'),
+                DB::raw('SUM(r.cod_alt = 4) as n4'),
+                DB::raw('SUM(r.cod_alt = 5) as n5'),
+                DB::raw('COUNT(DISTINCT r.cod_alu) as total_respuestas'),
+                DB::raw('ROUND(
+                (
+                    (
+                        SUM(r.cod_alt = 1) * 1 +
+                        SUM(r.cod_alt = 2) * 2 +
+                        SUM(r.cod_alt = 3) * 3 +
+                        SUM(r.cod_alt = 4) * 4 +
+                        SUM(r.cod_alt = 5) * 5
+                    )
+                    /
+                    NULLIF(
+                        SUM(r.cod_alt = 1) +
+                        SUM(r.cod_alt = 2) +
+                        SUM(r.cod_alt = 3) +
+                        SUM(r.cod_alt = 4) +
+                        SUM(r.cod_alt = 5),
+                    0)
+                ) * 4
+            , 2) as nota_item_20')
+            )
+            ->where('m.COD_ESCUELA', $codEscuela)
+            ->groupBy(
+                'm.COD_PRO',
+                'm.PROFESOR',
+                'm.COD_CURSO',
+                'm.DES_CURSO',
+                'm.COD_TURNO',
+                'a.cod_area',
+                'a.nom_area',
+                'p.nom_pre'
+            )
+            ->orderBy('m.PROFESOR')
+            ->orderBy('m.DES_CURSO')
+            ->orderBy('m.COD_TURNO')
+            ->orderBy('a.cod_area')
+            ->orderBy('p.nom_pre')
+            ->get();
+
+        // ======================================================
+        // AGRUPACIÓN
+        // ======================================================
+        $agrupado = $datos
+            ->groupBy('COD_PRO')
+            ->map(function ($itemsPorDocente) use ($totalMatriculados) {
+
+                $docente = $itemsPorDocente->first()->docente;
+                $codPro  = $itemsPorDocente->first()->COD_PRO;
+
+                $cursos = $itemsPorDocente->groupBy('cod_cur')->map(function ($itemsCurso) use ($totalMatriculados, $codPro) {
+
+                    return $itemsCurso->groupBy('turno')->map(function ($itemsTurno) use ($totalMatriculados, $codPro) {
+
+                        $preguntasPorArea = $itemsTurno->groupBy('nom_area');
+                        $encuestados      = $itemsTurno->first()->total_respuestas ?? 0;
+
+                        // ======================================================
+                        // BUSCAR TOTAL DE MATRICULADOS PARA ESTE CURSO/TURNO
+                        // ======================================================
+                        $cod_cur = $itemsTurno->first()->cod_cur;
+                        $turno   = trim($itemsTurno->first()->turno);
+                        $key     = $codPro . '_' . $cod_cur . '_' . $turno;
+
+                        $totalMatriculadosCurso = $totalMatriculados->get($key)->total ?? $encuestados;
+
+                        // ======================================================
+                        // CALCULAR DATOS
+                        // ======================================================
+                        $dataCurso = $this->calcularPromedioCurso(
+                            $preguntasPorArea,
+                            $encuestados,
+                            $totalMatriculadosCurso
+                        );
+                        $dataCurso['curso']   = $itemsTurno->first()->curso;
+                        $dataCurso['cod_cur'] = $itemsTurno->first()->cod_cur;
+
+                        // ======================================================
+                        // DATOS DEL GRÁFICO
+                        // ======================================================
+                        $labels = [];
+                        $notas  = [];
+
+                        foreach ($itemsTurno as $item) {
+                            $labels[] = mb_strimwidth($item->pregunta, 0, 55, '...');
+                            $notas[]  = round($item->nota_item_20, 2);
+                        }
+
+                        $cantidadPreguntas = count($labels);
+                        $alturaChart = max(260, ($cantidadPreguntas * 22));
+
+                        $chartConfig = [
+
+                            'type' => 'horizontalBar',
+
+                            'data' => [
+
+                                'labels' => $labels,
+
+                                'datasets' => [[
+
+                                    'data' => $notas,
+
+                                    'backgroundColor' => '#2563eb',
+
+                                    'borderColor' => '#1e40af',
+
+                                    'borderWidth' => 1,
+
+                                    'barThickness' => 12,
+                                ]]
+                            ],
+
+                            'options' => [
+
+                                'responsive' => false,
+
+                                'legend' => [
+                                    'display' => false
+                                ],
+
+                                'layout' => [
+                                    'padding' => [
+                                        'right' => 25,
+                                        'left'  => 5,
+                                        'top'   => 5,
+                                        'bottom' => 0
+                                    ]
+                                ],
+
+                                'scales' => [
+
+                                    'xAxes' => [[
+
+                                        'ticks' => [
+                                            'beginAtZero' => true,
+                                            'max' => 20,
+                                            'fontSize' => 9
+                                        ],
+
+                                        'gridLines' => [
+                                            'color' => '#dbeafe'
+                                        ]
+                                    ]],
+
+                                    'yAxes' => [[
+
+                                        'ticks' => [
+                                            'fontSize' => 8
+                                        ],
+
+                                        'gridLines' => [
+                                            'display' => false
+                                        ]
+                                    ]]
+                                ],
+
+                                'plugins' => [
+
+                                    'datalabels' => [
+
+                                        'display' => true,
+
+                                        'anchor' => 'end',
+
+                                        'align' => 'right',
+
+                                        'offset' => 2,
+
+                                        'color' => '#111827',
+
+                                        'font' => [
+                                            'size' => 8,
+                                            'weight' => 'bold'
+                                        ],
+
+                                        'formatter' =>
+                                        'function(value){ return value.toFixed(1); }'
+                                    ]
+                                ]
+                            ]
+                        ];
+
+                        // ======================================================
+                        // GENERAR IMAGEN
+                        // ======================================================
+                        $url = 'https://quickchart.io/chart?width=700&height=' .
+                            $alturaChart .
+                            '&backgroundColor=white&format=png&c=' .
+                            urlencode(json_encode($chartConfig));
+
+                        try {
+                            $imgData = file_get_contents($url);
+                            $graficoBarras = 'data:image/png;base64,' . base64_encode($imgData);
+                        } catch (\Exception $e) {
+                            $graficoBarras = null;
+                        }
+
+                        $dataCurso['graficoBarras'] = $graficoBarras;
+
+                        return $dataCurso;
+                    });
+                });
+
+                return [
+                    'docente' => $docente,
+                    'cursos'  => $cursos,
+                ];
+            });
+
+        // ======================================================
+        // GENERAR PDF POR DOCENTE
+        // ======================================================
+        $folder = 'reportes/estudiantil/' . $codEscuela;
+        Storage::makeDirectory($folder);
+
+        foreach ($agrupado as $codPro => $info) {
+
+            $docente = $info['docente'];
+
+            $docenteFile = strtoupper(str_replace(
+                [' ', 'Á', 'É', 'Í', 'Ó', 'Ú', 'Ñ'],
+                ['_', 'A', 'E', 'I', 'O', 'U', 'N'],
+                $docente
+            ));
+
+            $pdf = Pdf::loadView('reportes.estudiantes.por_escuela_docente', [
+                'escuela'     => $escuela,
+                'cod_escuela' => $codEscuela,
+                'docente'     => $docente,
+                'facultad'    => $facultad,
+                'cursos'      => $info['cursos'],
+            ]);
+
+            $fileName =
+                $folder .
+                '/REPORTE_' .
+                $docenteFile .
+                '_' .
+                $codPro .
+                '_' .
+                $codEscuela .
+                '.pdf';
+
+            Storage::put($fileName, $pdf->output());
+        }
+
+        return "✅ PDFs generados en storage/app/public/$folder";
+        // ======================================================
+        // GENERAR PDF POR DOCENTE Y COMPRIMIR EN ZIP
+        // ======================================================
+        // $tmpFolder = storage_path('app/temp_reportes/' . $codEscuela . '_' . time());
+        // \Illuminate\Support\Facades\File::makeDirectory($tmpFolder, 0755, true, true);
+
+        // foreach ($agrupado as $codPro => $info) {
+
+        //     $docente = $info['docente'];
+
+        //     $docenteFile = strtoupper(str_replace(
+        //         [' ', 'Á', 'É', 'Í', 'Ó', 'Ú', 'Ñ'],
+        //         ['_', 'A', 'E', 'I', 'O', 'U', 'N'],
+        //         $docente
+        //     ));
+
+        //     $pdf = Pdf::loadView('reportes.estudiantes.por_escuela_docente', [
+        //         'escuela'     => $escuela,
+        //         'cod_escuela' => $codEscuela,
+        //         'docente'     => $docente,
+        //         'facultad'    => $facultad,
+        //         'cursos'      => $info['cursos'],
+        //     ]);
+
+        //     $fileName = $tmpFolder
+        //         . '/REPORTE_'
+        //         . $docenteFile
+        //         . '_' . $codPro
+        //         . '_' . $codEscuela
+        //         . '.pdf';
+
+        //     \Illuminate\Support\Facades\File::put($fileName, $pdf->output());
+        // }
+
+        // // ======================================================
+        // // CREAR ZIP
+        // // ======================================================
+        // $zipName = 'REPORTES_' . strtoupper($codEscuela) . '_' . date('Ymd_His') . '.zip';
+        // $zipPath = storage_path('app/temp_reportes/' . $zipName);
+
+        // $zip = new \ZipArchive();
+
+        // if ($zip->open($zipPath, \ZipArchive::CREATE | \ZipArchive::OVERWRITE) !== true) {
+        //     abort(500, 'No se pudo crear el archivo ZIP.');
+        // }
+
+        // foreach (\Illuminate\Support\Facades\File::files($tmpFolder) as $file) {
+        //     $zip->addFile($file->getPathname(), $file->getFilename());
+        // }
+
+        // $zip->close();
+
+        // // ======================================================
+        // // LIMPIAR CARPETA TEMPORAL
+        // // ======================================================
+        // \Illuminate\Support\Facades\File::deleteDirectory($tmpFolder);
+
+        // // ======================================================
+        // // DESCARGAR ZIP Y ELIMINAR DEL SERVIDOR
+        // // ======================================================
+        // return response()->download($zipPath, $zipName, [
+        //     'Content-Type' => 'application/zip',
+        // ])->deleteFileAfterSend(true);
+    }
+
+    private const NOTA_ITEM_SQL = '(
+        (SUM(r.cod_alt = 1)*1 + SUM(r.cod_alt = 2)*2 + SUM(r.cod_alt = 3)*3
+        + SUM(r.cod_alt = 4)*4 + SUM(r.cod_alt = 5)*5)
+        / NULLIF(SUM(r.cod_alt BETWEEN 1 AND 5), 0)
+    ) * 4';
+
+    private function consultaDocentes($codEscuela)
+    {
+        $matricula = DB::table('matricula')
+            ->select('COD_ESCUELA', 'COD_ALUMNO', 'COD_CURSO', 'COD_PRO', 'COD_TURNO', 'PROFESOR', 'DES_CURSO')
+            ->distinct();
+
+        return DB::table('enc_respuestas as r')
+            ->joinSub($matricula, 'm', function ($join) {
+                $join->on('r.cod_alu', '=', 'm.COD_ALUMNO')
+                    ->on('r.cod_cur', '=', 'm.COD_CURSO')
+                    ->on('r.cod_pro', '=', 'm.COD_PRO')
+                    ->on(DB::raw('TRIM(r.turno)'), '=', DB::raw('TRIM(m.COD_TURNO)'));
+            })
+            ->join('enc_pregunta as p', 'r.cod_pre', '=', 'p.cod_pre')
+            ->join('enc_area as a', 'p.cod_area', '=', 'a.cod_area')
+            ->where('r.tipo', 1)
+            ->where('m.COD_ESCUELA', $codEscuela);
+    }
 
 
 
